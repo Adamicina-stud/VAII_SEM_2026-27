@@ -1,39 +1,87 @@
 <?php
-
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
+<main class="site-main">
+    <section class="hero" aria-labelledby="welcome-title">
+        <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 440 210"><circle cx="105" cy="53" r="18" fill="#b9b9b9"/><path d="M14 180 110 83l64 62 76-85 158 120Z" fill="#b9b9b9"/></svg>
+        </div>
+        <div class="hero-copy">
+            <h1 id="welcome-title">VITAJTE</h1>
+            <p>Miesto pre vaše najtemnejšie túžby.</p>
+            <button class="btn btn-dark" type="button">Náhodný príbeh</button>
+        </div>
+    </section>
 
-<div class="container-fluid">
-    <div class="row">
-        <div class="col mt-5">
-            <div class="text-center">
-                <h2>Vaííčko MVC FW</h2>
-                <h3>Version <?= App\Configuration::FW_VERSION ?></h3>
-                <img src="<?= $link->asset('images/vaiicko_logo.png') ?>" alt="Framework Logo">
-                <p>
-                    Congratulations, you have successfully installed and run the framework
-                    <strong>Vaííčko</strong> <?= App\Configuration::FW_VERSION ?>!<br>
-                    We hope that you will create a great application using this framework.<br>
-                </p>
-                <p>
-                    This simple framework was created for teaching purposes and to better understand how the MVC
-                    architecture works.<br>
-                    It is intended for students of the subject <em>web application development</em>, but not only
-                    for them.
-                </p>
-            </div>
+    <section class="stories-section" id="najnovsie" aria-labelledby="newest-heading">
+        <div class="section-heading"><h2 id="newest-heading">Najnovšie príbehy</h2></div>
+        <div class="story-grid">
+            <article class="story-card">
+                <h3>Šepot v lese</h3>
+                <p class="story-author">Noctis</p>
+                <p class="story-preview">Keď sa zotmie, les začne odpovedať na otázky, ktoré nikto nevyslovil.</p>
+                <div class="story-meta">
+                    <span aria-label="Hodnotenia">☆ 6</span>
+                    <span aria-label="Komentáre">● 2</span>
+                    <time datetime="2026-10-18">18. 10. 2026</time>
+                </div>
+            </article>
+            <article class="story-card">
+                <h3>Izba číslo 13</h3>
+                <p class="story-author">Luna</p>
+                <p class="story-preview">Hotelová izba, ktorá na pláne budovy nikdy neexistovala.</p>
+                <div class="story-meta">
+                    <span aria-label="Hodnotenia">☆ 3</span>
+                    <span aria-label="Komentáre">● 0</span>
+                    <time datetime="2026-10-17">17. 10. 2026</time>
+                </div>
+            </article>
+            <article class="story-card">
+                <h3>Posledný hovor</h3>
+                <p class="story-author">Erik</p>
+                <p class="story-preview">Telefón zazvonil o tretej ráno. Na displeji bolo jeho vlastné číslo.</p>
+                <div class="story-meta">
+                    <span aria-label="Hodnotenia">☆ 8</span>
+                    <span aria-label="Komentáre">● 4</span>
+                    <time datetime="2026-10-15">15. 10. 2026</time>
+                </div>
+            </article>
         </div>
-    </div>
-    <div class="row mt-3">
-        <div class="col text-center">
-            <h4>Authors</h4>
-            <div>
-                <a href="mailto:Patrik.Hrkut@fri.uniza.sk">doc. Ing. Patrik Hrkút, PhD.</a><br>
-                <a href="mailto:Michal.Duracik@fri.uniza.sk">Ing. Michal Ďuračík, PhD.</a><br>
-                <a href="mailto:Matej.Mesko@fri.uniza.sk">Ing. Matej Meško, PhD.</a><br><br>
-                &copy; 2020-<?= date('Y') ?> University of Žilina, Faculty of Management Science and Informatics,
-                Department of Software Technologies
-            </div>
+    </section>
+
+    <section class="stories-section" id="najlepsie" aria-labelledby="top-heading">
+        <div class="section-heading"><h2 id="top-heading">Najlepšie hodnotené</h2></div>
+        <div class="story-grid">
+            <article class="story-card">
+                <h3>Niečo pod posteľou</h3>
+                <p class="story-author">DarkFox</p>
+                <p class="story-preview">Každú noc počúvala, ako niekto dýcha pod jej posteľou.</p>
+                <div class="story-meta">
+                    <span aria-label="Hodnotenia">☆ 42</span>
+                    <span aria-label="Komentáre">● 13</span>
+                    <time datetime="2026-09-28">28. 9. 2026</time>
+                </div>
+            </article>
+            <article class="story-card">
+                <h3>Na druhej strane zrkadla</h3>
+                <p class="story-author">Raven</p>
+                <p class="story-preview">Odraz sa usmial o sekundu neskôr ako ona.</p>
+                <div class="story-meta">
+                    <span aria-label="Hodnotenia">☆ 36</span>
+                    <span aria-label="Komentáre">● 9</span>
+                    <time datetime="2026-09-12">12. 9. 2026</time>
+                </div>
+            </article>
+            <article class="story-card">
+                <h3>Vlak bez konečnej</h3>
+                <p class="story-author">Vlk</p>
+                <p class="story-preview">Nastúpil na posledný spoj. Žiadna stanica už neprichádzala.</p>
+                <div class="story-meta">
+                    <span aria-label="Hodnotenia">☆ 31</span>
+                    <span aria-label="Komentáre">● 7</span>
+                    <time datetime="2026-08-30">30. 8. 2026</time>
+                </div>
+            </article>
         </div>
-    </div>
-</div>
+    </section>
+</main>
