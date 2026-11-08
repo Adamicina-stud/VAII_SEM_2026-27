@@ -36,6 +36,17 @@ a:hover, .text-button:hover { text-decoration: underline; }
 .btn-light { background: #d9d9d9; color: #161616; min-width: 155px; }
 .btn-light:hover { background: #c3c3c3; }
 
+.btn-danger {
+    background: #b33;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #922;
+    color: white;
+}
+
+
 summary { list-style: none; }
 summary::marker { content: ''; }
 summary::-webkit-details-marker { display: none; }

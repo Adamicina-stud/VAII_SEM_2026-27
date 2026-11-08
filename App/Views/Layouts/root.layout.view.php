@@ -8,15 +8,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Creepystories</title>
-    <link rel="stylesheet" href="<?= $link->asset('css/styles.css') ?>">
-</head>
+    <link rel="stylesheet" href="<?= $link->asset('css/styles.css') ?>?v=2"></head>
 <body>
 <header class="site-header">
     <div class="header-inner">
         <a class="logo" href="<?= $link->url('home.index') ?>" aria-label="Creepystories – domov"><span>CREEPY</span>STORIES</a>
         <nav class="nav-links" aria-label="Hlavná navigácia">
-            <a href="<?= $link->url('home.index') ?>#najnovsie">Príbehy</a>
-            <a href="<?= $link->url('home.create') ?>">Nový príbeh</a>
+            <a href="<?= $link->url('story.index') ?>#najnovsie">Príbehy</a>
+            <a href="<?= $link->url('story.add') ?>">Nový príbeh</a>
             <a href="<?= $link->url('home.index') ?>">O stránke</a>
         </nav>
         <div class="header-actions">
@@ -43,8 +42,8 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </summary>
                 <nav class="mobile-nav" aria-label="Mobilná navigácia">
-                    <a href="<?= $link->url('home.index') ?>#najnovsie">Príbehy</a>
-                    <a href="<?= $link->url('home.create') ?>">Nový príbeh</a>
+                    <a href="<?= $link->url('story.index') ?>">Príbehy</a>
+                    <a href="<?= $link->url('story.add') ?>">Nový príbeh</a>
                     <a href="<?= $link->url('home.index') ?>">O stránke</a>
                     <button type="button">Prihlásiť sa</button>
                     <button type="button">Registrovať sa</button>

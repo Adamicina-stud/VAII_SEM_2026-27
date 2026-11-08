@@ -5,6 +5,7 @@ namespace App\Controllers;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
+use App\Models\Story;
 
 /**
  * Class HomeController
@@ -37,10 +38,17 @@ class HomeController extends BaseController
      *
      * @return Response The response object containing the rendered HTML for the home page.
      */
+
     public function index(Request $request): Response
     {
-        return $this->html();
+        $stories = Story::getAll(
+            orderBy: 'created_at DESC, id DESC',
+            limit: 3
+        );
+
+        return $this->html(compact('stories'));
     }
+
 
 
     public function create(Request $request): Response
