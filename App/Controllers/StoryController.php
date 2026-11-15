@@ -111,4 +111,31 @@ class StoryController extends BaseController
         return $this->redirect($this->url('story.index'));
     }
 
+    public function detail(Request $request): Response
+    {
+        $id = filter_var($request->get('id'), FILTER_VALIDATE_INT);
+        $story = is_int($id) && $id > 0 ? Story::getOne($id) : null;
+        if ($story === null) {
+            throw new \Framework\Http\HttpException(404);
+        }
+
+        $ratings = $story->getRatings();
+        $average = $ratings === [] ? null : array_sum(array_map(
+                static fn(\App\Models\Rating $rating): int => $rating->score,
+                $ratings
+            )) / count($ratings);
+
+        // Reláciu používame len na CSRF token a jednorazové chybové hlásenia.
+        // Hodnotenia zatiaľ nie sú priradené používateľom.
+        $session = $this->app->getSession();
+        $csrfToken = $session->get('story_rating_csrf');
+        if (!is_string($csrfToken) || $csrfToken === '') {
+            $csrfToken = bin2hex(random_bytes(32));
+            $session->set('story_rating_csrf', $csrfToken);
+        }
+        $ratingError = $session->get('story_rating_error');
+        $session->remove('story_rating_error');
+
+        return $this->html(compact('story', 'ratings', 'average', 'csrfToken', 'ratingError'));
+    }
 }

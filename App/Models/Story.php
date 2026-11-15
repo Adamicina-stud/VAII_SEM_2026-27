@@ -22,4 +22,18 @@ class Story extends Model
     public string $content = '';
     public string $status = 'draft';
     public ?string $createdAt = null;
+
+    public function getRatings(): array
+    {
+        return $this->getAllRelated(Rating::class, 'story_id');
+    }
+
+    public function getAverageRating(): ?float
+    {
+        $ratings = $this->getRatings();
+        if ($ratings === []) {
+            return null;
+        }
+        return array_sum(array_map(fn(Rating $rating) => $rating->score, $ratings)) / count($ratings);
+    }
 }

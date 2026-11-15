@@ -1,5 +1,6 @@
 <?php
 /** @var \App\Models\Story[] $stories */
+/** @var \App\Models\Story[] $topStories */
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
 <main class="site-main">
@@ -33,7 +34,7 @@
                 <?php foreach ($stories as $story): ?>
                     <article class="story-card">
                         <h3>
-                            <?= htmlspecialchars($story->title) ?>
+                            <a href="<?= $link->url('story.detail', ['id' => $story->id]) ?>"><?= e($story->title) ?></a>
                         </h3>
 
                         <p class="story-author">
@@ -44,7 +45,10 @@
                             <?= htmlspecialchars($story->content) ?>
                         </p>
 
+                        <?php $average = $story->getAverageRating(); ?>
                         <div class="story-meta">
+                            <span aria-label="Priemerné hodnotenie" title="Počet hodnotení: <?= count($story->getRatings()) ?>">☆ <?= $average === null ? '0' : number_format($average, 1, ',', '') ?></span>
+                            <span aria-label="Komentáre" title="Počet komentárov (zatiaľ statický)">● 0</span>
                             <?php if ($story->createdAt): ?>
                                 <time datetime="<?= htmlspecialchars(substr($story->createdAt, 0, 10)) ?>">
                                     <?= date('d. m. Y', strtotime($story->createdAt)) ?>
@@ -60,53 +64,42 @@
 
     <section class="stories-section" id="najlepsie"
              aria-labelledby="top-heading">
-
         <div class="section-heading">
             <h2 id="top-heading">Najobľúbenejšie príbehy</h2>
         </div>
 
-        <div class="story-grid">
-            <article class="story-card">
-                <h3>Niečo pod posteľou</h3>
-                <p class="story-author">DarkFox</p>
-                <p class="story-preview">
-                    Každú noc počúvala, ako niekto dýcha pod jej posteľou.
-                </p>
-                <div class="story-meta">
-                    <span aria-label="Hodnotenia">☆ 42</span>
-                    <span aria-label="Komentáre">● 13</span>
-                    <time datetime="2026-09-28">28. 9. 2026</time>
-                </div>
-            </article>
+        <?php if (empty($topStories)): ?>
+            <p>Zatiaľ tu nie sú žiadne príbehy.</p>
+        <?php else: ?>
+            <div class="story-grid">
+                <?php foreach ($topStories as $story): ?>
+                    <article class="story-card">
+                        <h3>
+                            <a href="<?= $link->url('story.detail', ['id' => $story->id]) ?>"><?= e($story->title) ?></a>
+                        </h3>
 
-            <article class="story-card">
-                <h3>Na druhej strane zrkadla</h3>
-                <p class="story-author">Raven</p>
-                <p class="story-preview">
-                    Odraz sa usmial o sekundu neskôr ako ona.
-                </p>
-                <div class="story-meta">
-                    <span aria-label="Hodnotenia">☆ 36</span>
-                    <span aria-label="Komentáre">● 9</span>
-                    <time datetime="2026-09-12">12. 9. 2026</time>
-                </div>
-            </article>
+                        <p class="story-author">
+                            <?= htmlspecialchars($story->author) ?>
+                        </p>
 
-            <article class="story-card">
-                <h3>Vlak bez konečnej</h3>
-                <p class="story-author">Vlk</p>
-                <p class="story-preview">
-                    Nastúpil na posledný spoj.
-                    Žiadna stanica už neprichádzala.
-                </p>
-                <div class="story-meta">
-                    <span aria-label="Hodnotenia">☆ 31</span>
-                    <span aria-label="Komentáre">● 7</span>
-                    <time datetime="2026-08-30">30. 8. 2026</time>
-                </div>
-            </article>
-        </div>
+                        <p class="story-preview">
+                            <?= htmlspecialchars($story->content) ?>
+                        </p>
+
+                        <?php $average = $story->getAverageRating(); ?>
+                        <div class="story-meta">
+                            <span aria-label="Priemerné hodnotenie" title="Počet hodnotení: <?= count($story->getRatings()) ?>">☆ <?= $average === null ? '0' : number_format($average, 1, ',', '') ?></span>
+                            <span aria-label="Komentáre" title="Počet komentárov (zatiaľ statický)">● 0</span>
+                            <?php if ($story->createdAt): ?>
+                                <time datetime="<?= htmlspecialchars(substr($story->createdAt, 0, 10)) ?>">
+                                    <?= date('d. m. Y', strtotime($story->createdAt)) ?>
+                                </time>
+                            <?php endif; ?>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
     </section>
-
 
 </main>

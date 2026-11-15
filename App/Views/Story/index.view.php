@@ -10,7 +10,7 @@
         <div class="story-grid">
             <?php foreach ($stories as $story): ?>
                 <article class="story-card">
-                    <h3><?= htmlspecialchars($story->title) ?></h3>
+                    <h3><a href="<?= $link->url('story.detail', ['id' => $story->id]) ?>"><?= e($story->title) ?></a></h3>
 
                     <p class="story-author">
                         <?= htmlspecialchars($story->author) ?>
@@ -20,7 +20,7 @@
                         <?= htmlspecialchars($story->content) ?>
                     </p>
 
-                    <div class="story-meta">
+                    <div class="story-actions">
                         <a class="btn btn-dark btn-small"
                            href="<?= $link->url('story.edit', ['id' => $story->id]) ?>">
                             Upraviť
@@ -36,6 +36,17 @@
                                 Vymazať
                             </button>
                         </form>
+                    </div>
+
+                    <?php $average = $story->getAverageRating(); ?>
+                    <div class="story-meta">
+                        <span aria-label="Priemerné hodnotenie" title="Počet hodnotení: <?= count($story->getRatings()) ?>">☆ <?= $average === null ? '0' : number_format($average, 1, ',', '') ?></span>
+                        <span aria-label="Komentáre" title="Počet komentárov (zatiaľ statický)">● 0</span>
+                        <?php if ($story->createdAt): ?>
+                            <time datetime="<?= htmlspecialchars(substr($story->createdAt, 0, 10)) ?>">
+                                <?= date('d. m. Y', strtotime($story->createdAt)) ?>
+                            </time>
+                        <?php endif; ?>
                     </div>
 
                 </article>

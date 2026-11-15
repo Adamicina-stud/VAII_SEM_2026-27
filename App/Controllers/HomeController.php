@@ -46,7 +46,16 @@ class HomeController extends BaseController
             limit: 3
         );
 
-        return $this->html(compact('stories'));
+        // Najobľúbenejšie: priemer hodnotenia, pri zhode počet hodnotení,
+        // potom novšie príbehy. Príbehy bez hodnotenia majú priemer 0.
+        $topStories = Story::getAll(
+            orderBy: 'COALESCE((SELECT AVG(r.score) FROM ratings r WHERE r.story_id = stories.id), 0) DESC, '
+            . '(SELECT COUNT(*) FROM ratings r WHERE r.story_id = stories.id) DESC, '
+            . 'created_at DESC, id DESC',
+            limit: 3
+        );
+
+        return $this->html(compact('stories', 'topStories'));
     }
 
 

@@ -8,7 +8,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Creepystories</title>
-    <link rel="stylesheet" href="<?= $link->asset('css/styles.css') ?>?v=2"></head>
+    <link rel="stylesheet" href="<?= $link->asset('css/styles.css') ?>?v=4"></head>
 <body>
 <header class="site-header">
     <div class="header-inner">
