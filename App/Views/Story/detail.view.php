@@ -68,6 +68,6 @@
             </div>
         </div>
 
-        <div class="story-full-content"><?= nl2br(e($story->content)) ?></div>
+        <div class="story-full-content markdown-content" data-markdown><?= e($story->content) ?></div>
     </article>
 </main>

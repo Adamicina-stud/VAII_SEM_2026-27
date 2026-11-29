@@ -74,7 +74,7 @@ class StoryController extends BaseController
 
         $story->save();
 
-        return $this->redirect($this->url('story.index'));
+        return $this->redirect($this->url('story.index', ['savedDraft' => $id]));
     }
 
 
