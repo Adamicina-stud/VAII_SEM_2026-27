@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Story;
+use App\Models\Rating;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
@@ -12,6 +13,8 @@ class StoryController extends BaseController
     public function index(Request $request): Response
     {
         $stories = Story::getAll(
+            whereClause: 'status = ?',
+            whereParams: ['published'],
             orderBy: 'created_at DESC, id DESC'
         );
 
@@ -22,6 +25,8 @@ class StoryController extends BaseController
     public function add(Request $request): Response
     {
         $story = new Story();
+        $story->userId = $this->user->getId();
+        $story->author = $this->user->getName();
 
         return $this->html(compact('story'));
     }
@@ -42,22 +47,25 @@ class StoryController extends BaseController
             if ($story === null) {
                 throw new \Framework\Http\HttpException(404);
             }
+
+            if (!$this->canManageStory($story)) {
+                throw new \Framework\Http\HttpException(403);
+            }
         } else {
             $story = new Story();
             $story->createdAt = date('Y-m-d H:i:s');
+            $story->userId = $this->user->getId();
+            $story->author = $this->user->getName();
         }
 
         $story->setFromRequest($request);
 
         $story->title = trim($story->title);
-        $story->author = trim($story->author);
         $story->content = trim($story->content);
 
         if ($story->title === '' ||
-            $story->author === '' ||
             $story->content === '' ||
-            mb_strlen($story->title) > 120 ||
-            mb_strlen($story->author) > 100) {
+            mb_strlen($story->title) > 120) {
             return $this->html([
                 'story' => $story,
                 'error' => 'Skontroluj povinné polia a ich dĺžku.'
@@ -74,7 +82,9 @@ class StoryController extends BaseController
 
         $story->save();
 
-        return $this->redirect($this->url('story.index', ['savedDraft' => $id]));
+        return $this->redirect(
+            $this->url('story.mine', ['savedDraft' => $id])
+        );
     }
 
 
@@ -87,6 +97,10 @@ class StoryController extends BaseController
 
         if ($story === null) {
             throw new \Framework\Http\HttpException(404);
+        }
+
+        if (!$this->canManageStory($story)) {
+            throw new \Framework\Http\HttpException(403);
         }
 
         return $this->html(compact('story'), 'add');
@@ -106,9 +120,13 @@ class StoryController extends BaseController
             throw new \Framework\Http\HttpException(404);
         }
 
+        if (!$this->canManageStory($story)) {
+            throw new \Framework\Http\HttpException(403);
+        }
+
         $story->delete();
 
-        return $this->redirect($this->url('story.index'));
+        return $this->redirect($this->url('story.mine'));
     }
 
     public function detail(Request $request): Response
@@ -119,7 +137,19 @@ class StoryController extends BaseController
             throw new \Framework\Http\HttpException(404);
         }
 
+        if (!$this->canViewStory($story)) {
+            throw new \Framework\Http\HttpException(403);
+        }
+
         $ratings = $story->getRatings();
+        $myRating = null;
+
+        if ($this->user->isLoggedIn()) {
+            $myRating = Rating::findByStoryAndUser(
+                $story->id,
+                $this->user->getId()
+            );
+        }
         $average = $ratings === [] ? null : array_sum(array_map(
                 static fn(\App\Models\Rating $rating): int => $rating->score,
                 $ratings
@@ -136,6 +166,62 @@ class StoryController extends BaseController
         $ratingError = $session->get('story_rating_error');
         $session->remove('story_rating_error');
 
-        return $this->html(compact('story', 'ratings', 'average', 'csrfToken', 'ratingError'));
+        return $this->html(compact(
+            'story',
+            'ratings',
+            'average',
+            'csrfToken',
+            'ratingError',
+            'myRating'
+        ));
+    }
+
+    public function authorize(
+        Request $request,
+        string $action
+    ): bool
+    {
+        return match ($action) {
+            'index', 'detail' => true,
+            'add', 'save', 'edit', 'delete', 'mine' =>
+            $this->user->isLoggedIn(),
+            default => false
+        };
+    }
+    private function canManageStory(Story $story): bool
+    {
+        return $this->user->isLoggedIn()
+            && (
+                $this->user->isAdmin()
+                || $story->userId === $this->user->getId()
+            );
+    }
+
+    private function canViewStory(Story $story): bool
+    {
+        if ($story->status === 'published') {
+            return true;
+        }
+
+        if (!$this->user->isLoggedIn()) {
+            return false;
+        }
+
+        return $this->canManageStory($story)
+            || (
+                $this->user->isModerator()
+                && $story->status === 'pending'
+            );
+    }
+
+    public function mine(Request $request): Response
+    {
+        $stories = Story::getAll(
+            whereClause: 'user_id = ?',
+            whereParams: [$this->user->getId()],
+            orderBy: 'created_at DESC, id DESC'
+        );
+
+        return $this->html(compact('stories'), 'mine');
     }
 }

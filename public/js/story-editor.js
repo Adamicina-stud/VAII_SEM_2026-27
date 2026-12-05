@@ -72,8 +72,10 @@ class StoryEditor {
         this.status = form.querySelector('[data-draft-status]');
         this.restore = form.querySelector('[data-restore]');
         this.discard = form.querySelector('[data-discard]');
-        this.fields = ['title', 'author', 'content'].map(name => form.elements.namedItem(name));
-        this.key = `creepystories:story-draft:${location.pathname}:${form.elements.namedItem('id').value}`;
+        this.fields = ['title', 'content'].map(name => form.elements.namedItem(name));
+        const userId = document.body.dataset.userId;
+        const storyId = form.elements.namedItem('id').value;
+        this.key = `creepystories:story-draft:${location.pathname}:${userId}:${storyId}`;
         this.initial = JSON.stringify(this.snapshot());
         this.saved = this.readDraft();
         this.bind();
@@ -208,7 +210,13 @@ const params = new URLSearchParams(location.search);
 const savedId = params.get('savedDraft');
 if (params.get('c') === 'story' && /^\d+$/.test(savedId || '')) {
     try {
-        localStorage.removeItem(`creepystories:story-draft:${location.pathname}:${savedId}`);
+        const userId = document.body.dataset.userId;
+
+        if (userId) {
+            localStorage.removeItem(
+                `creepystories:story-draft:${location.pathname}:${userId}:${savedId}`
+            );
+        }
         params.delete('savedDraft');
         const query = params.toString();
         history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);

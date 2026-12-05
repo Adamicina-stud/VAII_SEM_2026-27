@@ -1,5 +1,6 @@
 <?php
 /** @var \App\Models\Story[] $stories */
+/** @var \Framework\Auth\AppUser $user */
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
 
@@ -20,6 +21,11 @@
                         <?= htmlspecialchars($story->content) ?>
                     </p>
 
+                    <?php if ($user->isLoggedIn()
+                    && (
+                            $user->isAdmin()
+                            || $story->userId === $user->getId()
+                    )): ?>
                     <div class="story-actions">
                         <a class="btn btn-dark btn-small"
                            href="<?= $link->url('story.edit', ['id' => $story->id]) ?>">
@@ -37,6 +43,7 @@
                             </button>
                         </form>
                     </div>
+                    <?php endif; ?>
 
                     <?php $average = $story->getAverageRating(); ?>
                     <div class="story-meta">

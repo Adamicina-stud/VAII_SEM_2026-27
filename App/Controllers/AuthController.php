@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Configuration;
+use App\Models\User;
 use Exception;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
@@ -46,15 +47,130 @@ class AuthController extends BaseController
     public function login(Request $request): Response
     {
         $logged = null;
-        if ($request->hasValue('submit')) {
-            $logged = $this->app->getAuthenticator()->login($request->value('username'), $request->value('password'));
+        if ($request->isPost()) {
+            $username = $request->post('username');
+            $password = $request->post('password');
+
+            $logged = is_string($username)
+                && is_string($password)
+                && $this->app->getAuthenticator()->login(
+                    trim($username),
+                    $password
+                );
+
             if ($logged) {
-                return $this->redirect($this->url("admin.index"));
+                session_regenerate_id(true);
+
+                return $this->redirect($this->url("home.index"));
             }
         }
 
-        $message = $logged === false ? 'Bad username or password' : null;
+        $message = $logged === false ? 'Nesprávne meno alebo heslo.' : null;
         return $this->html(compact("message"));
+    }
+
+    public function register(Request $request): Response
+    {
+        if ($this->user->isLoggedIn()) {
+            return $this->redirect($this->url('home.index'));
+        }
+
+        $errors = [];
+        $username = '';
+        $email = '';
+
+        $session = $this->app->getSession();
+
+        $csrfToken = $session->get('register_csrf');
+
+        if ($csrfToken === null) {
+            $csrfToken = bin2hex(random_bytes(32));
+            $session->set('register_csrf', $csrfToken);
+        }
+
+        if ($request->isPost()) {
+            $username = $request->post('username');
+            $email = $request->post('email');
+            $password = $request->post('password');
+            $passwordConfirm = $request->post('password_confirm');
+            $submittedToken = $request->post('csrf_token');
+
+            $username = is_string($username) ? trim($username) : '';
+            $email = is_string($email) ? trim($email) : '';
+            $password = is_string($password) ? $password : '';
+            $passwordConfirm = is_string($passwordConfirm)
+                ? $passwordConfirm
+                : '';
+            if (!is_string($submittedToken)
+                || !hash_equals($csrfToken, $submittedToken)) {
+                $errors[] = 'Neplatná požiadavka.';
+            }
+            if (!preg_match('/^[a-zA-Z0-9_]{3,50}$/', $username)) {
+                $errors[] = 'Používateľské meno musí obsahovať
+                3 až 50 písmen, číslic alebo podčiarkovníkov.';
+            }
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)
+                || strlen($email) > 255) {
+                $errors[] = 'Zadajte platnú e-mailovú adresu.';
+            }
+            if (strlen($password) < 8) {
+                $errors[] = 'Heslo musí obsahovať minimálne 8 znakov.';
+            }
+
+            if (strlen($password) > 72
+                || str_contains($password, "\0")) {
+                $errors[] = 'Heslo má neplatnú dĺžku alebo obsah.';
+            }
+
+            if ($password !== $passwordConfirm) {
+                $errors[] = 'Heslá sa nezhodujú.';
+            }
+            if (empty($errors)) {
+                if (User::findByUsername($username) !== null) {
+                    $errors[] = 'Používateľské meno už existuje.';
+                }
+
+                if (User::findByEmail($email) !== null) {
+                    $errors[] = 'E-mailová adresa sa už používa.';
+                }
+            }
+            if (empty($errors)) {
+                $newUser = new User();
+
+                $newUser->username = $username;
+                $newUser->email = $email;
+                $newUser->password = password_hash(
+                    $password,
+                    PASSWORD_DEFAULT
+                );
+                $newUser->role = 'user';
+                $newUser->createdAt = date('Y-m-d H:i:s');
+
+                try {
+                    $newUser->save();
+
+                    $session->remove('register_csrf');
+
+                    return $this->redirect(
+                        $this->url('auth.login')
+                    );
+                } catch (\Exception $exception) {
+                    $cause = $exception->getPrevious();
+
+                    if ($cause instanceof \PDOException
+                        && ($cause->errorInfo[1] ?? null) === 1062) {
+                        $errors[] = 'Používateľské meno alebo e-mail
+                už existuje.';
+                    } else {
+                        throw $exception;
+                    }
+                }
+            }
+        }
+
+        return $this->html(compact(
+            'errors', 'username', 'email', 'csrfToken'
+        ));
     }
 
     /**
@@ -68,6 +184,6 @@ class AuthController extends BaseController
     public function logout(Request $request): Response
     {
         $this->app->getAuthenticator()->logout();
-        return $this->html();
+        return $this->redirect($this->url('home.index'));
     }
 }

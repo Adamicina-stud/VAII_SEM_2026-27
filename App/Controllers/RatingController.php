@@ -14,7 +14,17 @@ class RatingController extends BaseController
     public function index(Request $request): Response
     {
         $ratings = Rating::getAll(orderBy: 'id DESC');
-        return $this->html(compact('ratings'));
+
+        $session = $this->app->getSession();
+
+        $csrfToken = $session->get('rating_delete_csrf');
+
+        if (!is_string($csrfToken) || $csrfToken === '') {
+            $csrfToken = bin2hex(random_bytes(32));
+            $session->set('rating_delete_csrf', $csrfToken);
+        }
+
+        return $this->html(compact('ratings', 'csrfToken'));
     }
 
     public function add(Request $request): Response
@@ -68,8 +78,8 @@ class RatingController extends BaseController
     }
 
     /**
-     * Každé odoslanie z detailu príbehu pridá nový záznam hodnotenia.
-     * Identitu návštevníka zatiaľ neevidujeme.
+     * Vytvorí alebo aktualizuje hodnotenie
+     * prihláseného používateľa.
      */
     public function saveInline(Request $request): Response
     {
@@ -90,6 +100,12 @@ class RatingController extends BaseController
             throw new HttpException(404);
         }
 
+        $story = Story::getOne($storyId);
+
+        if ($story->status !== 'published') {
+            throw new HttpException(403);
+        }
+
         $redirect = $this->url('story.detail', ['id' => $storyId]) . '#hodnotenie';
         $score = filter_var($request->post('score'), FILTER_VALIDATE_INT);
         if (!is_int($score) || $score < 1 || $score > 10) {
@@ -97,10 +113,11 @@ class RatingController extends BaseController
             return $this->redirect($redirect);
         }
 
-        $rating = new Rating();
-        $rating->story_id = $storyId;
-        $rating->score = $score;
-        $rating->save();
+        Rating::saveUserRating(
+            $storyId,
+            $this->user->getId(),
+            $score
+        );
 
         return $this->redirect($redirect);
     }
@@ -110,10 +127,23 @@ class RatingController extends BaseController
         if (!$request->isPost()) {
             throw new HttpException(405);
         }
+
+        $expectedToken = $this->app
+            ->getSession()
+            ->get('rating_delete_csrf');
+
+        $submittedToken = $request->post('csrf_token');
+
+        if (!is_string($expectedToken)
+            || !is_string($submittedToken)
+            || !hash_equals($expectedToken, $submittedToken)) {
+            throw new HttpException(403);
+        }
+
         $rating = $this->getRatingOr404($request->post('id'));
         $storyId = $rating->story_id;
         $rating->delete();
-        return $this->redirect($this->url('story.detail', ['id' => $storyId]) . '#hodnotenia');
+        return $this->redirect($this->url('rating.index'));
     }
 
     private function getRatingOr404(mixed $value): Rating
@@ -130,5 +160,21 @@ class RatingController extends BaseController
     {
         $stories = Story::getAll(orderBy: 'title ASC, id ASC');
         return $this->html(compact('rating', 'stories', 'errors'), 'form');
+    }
+
+    public function authorize(
+        Request $request,
+        string $action
+    ): bool
+    {
+        if (!$this->user->isLoggedIn()) {
+            return false;
+        }
+
+        return match ($action) {
+            'saveInline' => true,
+            'index', 'delete' => $this->user->isAdmin(),
+            default => false
+        };
     }
 }

@@ -9,14 +9,16 @@ class Story extends Model
     protected static ?string $tableName = 'stories';
 
     protected static array $columnsMap = [
-        'created_at' => 'createdAt'
+        'created_at' => 'createdAt',
+        'user_id' => 'userId'
     ];
 
     protected static ?array $fillable = [
-        'title', 'author', 'content'
+        'title', 'content'
     ];
 
     public ?int $id = null;
+    public ?int $userId = null;
     public string $title = '';
     public string $author = '';
     public string $content = '';
@@ -36,4 +38,15 @@ class Story extends Model
         }
         return array_sum(array_map(fn(Rating $rating) => $rating->score, $ratings)) / count($ratings);
     }
+
+    public function getAuthor(): ?User
+    {
+        if ($this->userId === null) {
+            return null;
+        }
+
+        return User::getOne($this->userId);
+    }
+
+
 }

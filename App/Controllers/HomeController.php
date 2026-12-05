@@ -42,6 +42,8 @@ class HomeController extends BaseController
     public function index(Request $request): Response
     {
         $stories = Story::getAll(
+            whereClause: 'status = ?',
+            whereParams: ['published'],
             orderBy: 'created_at DESC, id DESC',
             limit: 3
         );
@@ -49,6 +51,8 @@ class HomeController extends BaseController
         // Najobľúbenejšie: priemer hodnotenia, pri zhode počet hodnotení,
         // potom novšie príbehy. Príbehy bez hodnotenia majú priemer 0.
         $topStories = Story::getAll(
+            whereClause: 'status = ?',
+            whereParams: ['published'],
             orderBy: 'COALESCE((SELECT AVG(r.score) FROM ratings r WHERE r.story_id = stories.id), 0) DESC, '
             . '(SELECT COUNT(*) FROM ratings r WHERE r.story_id = stories.id) DESC, '
             . 'created_at DESC, id DESC',

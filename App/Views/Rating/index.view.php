@@ -1,11 +1,11 @@
 <?php
 /** @var \App\Models\Rating[] $ratings */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var string $csrfToken */
 ?>
 <main class="site-main">
     <div class="section-heading">
         <h1>Hodnotenia</h1>
-        <a class="btn btn-dark" href="<?= $link->url('rating.add') ?>">Pridať hodnotenie</a>
     </div>
     <?php if ($ratings === []): ?>
         <p>Zatiaľ nebolo pridané žiadne hodnotenie.</p>
@@ -17,9 +17,11 @@
                     <h2><a href="<?= $link->url('story.detail', ['id' => $rating->story_id]) ?>"><?= e($story?->title ?? 'Príbeh') ?></a></h2>
                     <p>Hodnotenie #<?= (int)$rating->id ?>: <strong><?= (int)$rating->score ?>/10</strong></p>
                     <div class="story-meta">
-                        <a class="btn btn-light btn-small" href="<?= $link->url('rating.edit', ['id' => $rating->id]) ?>">Upraviť</a>
                         <form method="post" action="<?= $link->url('rating.delete') ?>">
                             <input type="hidden" name="id" value="<?= (int)$rating->id ?>">
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="<?= e($csrfToken) ?>">
                             <button class="btn btn-danger btn-small" type="submit">Vymazať</button>
                         </form>
                     </div>

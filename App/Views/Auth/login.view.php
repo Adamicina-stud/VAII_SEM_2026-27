@@ -4,37 +4,67 @@
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \Framework\Support\View $view */
 
-$view->setLayout('auth');
+$view->setLayout('root');
 ?>
 
-<div class="container">
-    <div class="row">
-        <div class="col-sm-9 col-md-7 col-lg-5 mx-auto">
-            <div class="card card-signin my-5">
-                <div class="card-body">
-                    <h5 class="card-title text-center">Username</h5>
-                    <div class="text-center text-danger mb-3">
-                        <?= e($message ?? null) ?>
-                    </div>
-                    <form class="form-signin" method="post" action="<?= $link->url("login") ?>">
-                        <div class="form-label-group mb-3">
-                            <label for="username" class="form-label">Username</label>
-                            <input name="username" type="text" id="username" class="form-control" placeholder="Username"
-                                   required autofocus>
-                        </div>
+<main class="site-main auth-main">
+    <section class="auth-panel">
 
-                        <div class="form-label-group mb-3">
-                            <label for="password" class="form-label">Password</label>
-                            <input name="password" type="password" id="password" class="form-control"
-                                   placeholder="Password" required>
-                        </div>
-                        <div class="text-center">
-                            <button class="btn btn-primary" type="submit" name="submit">Log in
-                            </button>
-                        </div>
-                    </form>
-                </div>
+        <h1>Prihlásenie</h1>
+        <p class="auth-description">
+            Prihláste sa do svojho účtu.
+        </p>
+
+        <?php if (!empty($message)): ?>
+            <div class="auth-error" role="alert">
+                <?= e($message) ?>
             </div>
-        </div>
-    </div>
-</div>
+        <?php endif; ?>
+
+        <form class="auth-form"
+              method="post"
+              action="<?= $link->url('auth.login') ?>">
+
+            <div class="auth-field">
+                <label for="username">
+                    Používateľské meno
+                </label>
+
+                <input class="form-control"
+                       type="text"
+                       name="username"
+                       id="username"
+                       autocomplete="username"
+                       placeholder="Používateľské meno"
+                       required autofocus>
+            </div>
+
+            <div class="auth-field">
+                <label for="password">Heslo</label>
+
+                <input class="form-control"
+                       type="password"
+                       name="password"
+                       id="password"
+                       autocomplete="current-password"
+                       placeholder="Heslo"
+                       required>
+            </div>
+
+            <button class="btn btn-dark"
+                    type="submit"
+                    name="submit"
+                    value="1">
+                Prihlásiť sa
+            </button>
+
+        </form>
+        <p class="auth-switch">
+            Nemáte účet?
+            <a href="<?= $link->url('auth.register') ?>">
+                Registrovať sa
+            </a>
+        </p>
+
+    </section>
+</main>

@@ -1,5 +1,6 @@
 <?php
 /** @var string $contentHTML */
+/** @var \Framework\Auth\AppUser $user */
 /** @var \Framework\Support\LinkGenerator $link */
 ?>
 <!doctype html>
@@ -8,16 +9,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Creepystories</title>
-    <link rel="stylesheet" href="<?= $link->asset('css/styles.css') ?>?v=5">
-    <script defer src="<?= $link->asset('js/story-editor.js') ?>"></script>
+    <link rel="stylesheet" href="<?= $link->asset('css/styles.css') ?>?v=10">
+    <script defer src="<?= $link->asset('js/story-editor.js') ?>?v=2"></script>
 </head>
-<body>
+<body data-user-id="<?= $user->isLoggedIn()
+        ? (int)$user->getId()
+        : '' ?>">
 <header class="site-header">
     <div class="header-inner">
         <a class="logo" href="<?= $link->url('home.index') ?>" aria-label="Creepystories – domov"><span>CREEPY</span>STORIES</a>
         <nav class="nav-links" aria-label="Hlavná navigácia">
             <a href="<?= $link->url('story.index') ?>#najnovsie">Príbehy</a>
-            <a href="<?= $link->url('story.add') ?>">Nový príbeh</a>
+            <?php if ($user->isLoggedIn()): ?>
+                <a href="<?= $link->url('story.add') ?>">
+                    Nový príbeh
+                </a>
+                <a href="<?= $link->url('story.mine') ?>">
+                    Moje príbehy
+                </a>
+            <?php endif; ?>
             <a href="<?= $link->url('home.index') ?>">O stránke</a>
         </nav>
         <div class="header-actions">
@@ -36,19 +46,72 @@
                 </div>
             </details>
             <div class="auth-guest">
-                <button class="text-button" type="button">Prihlásiť sa</button>
-                <button class="btn btn-dark btn-small" type="button">Registrovať sa</button>
+
+                <?php if ($user->isLoggedIn()): ?>
+
+                    <span class="profile-label">
+            <?= e($user->getName()) ?>
+        </span>
+
+                    <a class="text-button"
+                       href="<?= $link->url('auth.logout') ?>">
+                        Odhlásiť sa
+                    </a>
+
+                <?php else: ?>
+
+                    <a class="text-button"
+                       href="<?= $link->url('auth.login') ?>">
+                        Prihlásiť sa
+                    </a>
+
+                    <a class="btn btn-dark btn-small"
+                       href="<?= $link->url('auth.register') ?>">
+                        Registrovať sa
+                    </a>
+
+                <?php endif; ?>
+
             </div>
             <details class="mobile-menu">
                 <summary class="icon-button mobile-menu-toggle" aria-label="Otvoriť navigáciu" title="Menu">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </summary>
                 <nav class="mobile-nav" aria-label="Mobilná navigácia">
+
                     <a href="<?= $link->url('story.index') ?>">Príbehy</a>
-                    <a href="<?= $link->url('story.add') ?>">Nový príbeh</a>
+                    <?php if ($user->isLoggedIn()): ?>
+                        <a href="<?= $link->url('story.add') ?>">
+                            Nový príbeh
+                        </a>
+                        <a href="<?= $link->url('story.mine') ?>">
+                            Moje príbehy
+                        </a>
+                    <?php endif; ?>
                     <a href="<?= $link->url('home.index') ?>">O stránke</a>
-                    <button type="button">Prihlásiť sa</button>
-                    <button type="button">Registrovať sa</button>
+
+                    <?php if ($user->isLoggedIn()): ?>
+
+                        <span class="mobile-profile-label">
+                            <?= e($user->getName()) ?>
+                        </span>
+
+                        <a href="<?= $link->url('auth.logout') ?>">
+                            Odhlásiť sa
+                        </a>
+
+                    <?php else: ?>
+
+                        <a href="<?= $link->url('auth.login') ?>">
+                            Prihlásiť sa
+                        </a>
+
+                        <a href="<?= $link->url('auth.register') ?>">
+                                Registrovať sa
+                        </a>
+
+                    <?php endif; ?>
+
                 </nav>
             </details>
         </div>

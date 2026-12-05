@@ -24,17 +24,12 @@
         </div>
         <input id="story-title" name="title" class="form-control" type="text" maxlength="120" required placeholder="Zadaj názov príbehu..." value="<?= htmlspecialchars($story->title, ENT_QUOTES, 'UTF-8') ?>">
         <div class="form-field">
-            <label for="story-author" class="field-label field-label-content">
+            <span class="field-label field-label-content">
                 Autor
-            </label>
-            <input id="story-author"
-                   name="author"
-                   class="form-control"
-                   type="text"
-                   maxlength="100"
-                   required
-                   placeholder="Meno autora..."
-                   value="<?= htmlspecialchars($story->author, ENT_QUOTES, 'UTF-8') ?>">
+            </span>
+            <p class="story-author">
+                <?= e($story->author) ?>
+            </p>
         </div>
         <label for="story-content" class="field-label field-label-content">Obsah</label>
         <?php if (!empty($error)): ?>

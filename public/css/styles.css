@@ -252,3 +252,129 @@ summary::-webkit-details-marker { display: none; }
     .editor-panes.editor-split { grid-template-columns: minmax(0, 1fr); }
     .editor-preview { min-height: 350px; }
 }
+
+/* Authentication */
+
+.auth-main {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+.auth-panel {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.auth-panel h1 {
+    font-size: 33px;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.auth-description {
+    text-align: center;
+    color: var(--muted);
+    margin: 0 0 30px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auth-field label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.auth-form .btn {
+    width: 100%;
+}
+
+.auth-error {
+    border: 1px solid #a32626;
+    color: #a32626;
+    background: #fff5f5;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 590px) {
+    .auth-main {
+        padding-top: 30px;
+    }
+}
+
+.mobile-profile-label {
+    padding: 10px 0;
+    font-weight: 600;
+    border-top: 1px solid var(--line);
+}
+
+.auth-switch {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--muted);
+}
+
+.auth-switch a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.story-status {
+    display: inline-block;
+    flex-shrink: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    border-radius: var(--radius);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.story-status-draft {
+    color: #666;
+}
+
+.story-status-pending {
+    color: #946200;
+    background: #fff5d9;
+}
+
+.story-status-published {
+    color: #267343;
+    background: #e8f4eb;
+}
+
+.story-status-rejected {
+    color: #a32626;
+    background: #fff0f0;
+}
+
+.story-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.story-card-heading h3 {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.story-my-rating {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: right;
+}
