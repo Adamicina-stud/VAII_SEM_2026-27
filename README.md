@@ -15,6 +15,12 @@ Creepystories je komunitná webová aplikácia určená predovšetkým slovensk�
 - **Moderátor:** Kontroluje príbehy čakajúce na schválenie a rozhoduje o ich prijatí alebo zamietnutí.
 - **Administrátor:** Spravuje používateľské účty a ich roly a obsah aplikácie. Má tiež oprávnenia potrebné na administráciu a moderovanie.
 
+## Testovacie prihlasovacie údaje
+- Prihlasenie ako **admin:** AdminTest123!
+ - Prihlásenie ako **moderator:** ModeratorTest123! (zatial to isté čo autor, jeho oprávnenia nie sú implementované)
+ - Prihlásenie ako **autor1:** Autor1Test123!
+ - Prihlásenie ako **autor2:** Autor2Test123!
+
 ## Prípady použitia podľa rolí
 
 **Návštevník**
