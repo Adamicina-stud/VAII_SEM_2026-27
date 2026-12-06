@@ -31,32 +31,15 @@
             <p>Zatiaľ tu nie sú žiadne príbehy.</p>
         <?php else: ?>
             <div class="story-grid">
+
+                <?php $cardContext = 'home'; ?>
+
                 <?php foreach ($stories as $story): ?>
-                    <article class="story-card">
-                        <h3>
-                            <a href="<?= $link->url('story.detail', ['id' => $story->id]) ?>"><?= e($story->title) ?></a>
-                        </h3>
 
-                        <p class="story-author">
-                            <?= htmlspecialchars($story->author) ?>
-                        </p>
+                    <?php require __DIR__ . '/../Story/Partials/card.php'; ?>
 
-                        <p class="story-preview">
-                            <?= htmlspecialchars($story->content) ?>
-                        </p>
-
-                        <?php $average = $story->getAverageRating(); ?>
-                        <div class="story-meta">
-                            <span aria-label="Priemerné hodnotenie" title="Počet hodnotení: <?= count($story->getRatings()) ?>">☆ <?= $average === null ? '0' : number_format($average, 1, ',', '') ?></span>
-                            <span aria-label="Komentáre" title="Počet komentárov (zatiaľ statický)">● 0</span>
-                            <?php if ($story->createdAt): ?>
-                                <time datetime="<?= htmlspecialchars(substr($story->createdAt, 0, 10)) ?>">
-                                    <?= date('d. m. Y', strtotime($story->createdAt)) ?>
-                                </time>
-                            <?php endif; ?>
-                        </div>
-                    </article>
                 <?php endforeach; ?>
+
             </div>
         <?php endif; ?>
     </section>
@@ -72,32 +55,15 @@
             <p>Zatiaľ tu nie sú žiadne príbehy.</p>
         <?php else: ?>
             <div class="story-grid">
+
+                <?php $cardContext = 'home'; ?>
+
                 <?php foreach ($topStories as $story): ?>
-                    <article class="story-card">
-                        <h3>
-                            <a href="<?= $link->url('story.detail', ['id' => $story->id]) ?>"><?= e($story->title) ?></a>
-                        </h3>
 
-                        <p class="story-author">
-                            <?= htmlspecialchars($story->author) ?>
-                        </p>
+                    <?php require __DIR__ . '/../Story/Partials/card.php'; ?>
 
-                        <p class="story-preview">
-                            <?= htmlspecialchars($story->content) ?>
-                        </p>
-
-                        <?php $average = $story->getAverageRating(); ?>
-                        <div class="story-meta">
-                            <span aria-label="Priemerné hodnotenie" title="Počet hodnotení: <?= count($story->getRatings()) ?>">☆ <?= $average === null ? '0' : number_format($average, 1, ',', '') ?></span>
-                            <span aria-label="Komentáre" title="Počet komentárov (zatiaľ statický)">● 0</span>
-                            <?php if ($story->createdAt): ?>
-                                <time datetime="<?= htmlspecialchars(substr($story->createdAt, 0, 10)) ?>">
-                                    <?= date('d. m. Y', strtotime($story->createdAt)) ?>
-                                </time>
-                            <?php endif; ?>
-                        </div>
-                    </article>
                 <?php endforeach; ?>
+
             </div>
         <?php endif; ?>
     </section>

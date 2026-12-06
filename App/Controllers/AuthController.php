@@ -4,6 +4,8 @@ namespace App\Controllers;
 
 use App\Configuration;
 use App\Models\User;
+use App\Security\Csrf;
+use Framework\Http\HttpException;
 use Exception;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
@@ -33,6 +35,18 @@ class AuthController extends BaseController
         return $this->redirect(Configuration::LOGIN_URL);
     }
 
+    public function authorize(
+        Request $request,
+        string $action
+    ): bool
+    {
+        return match ($action) {
+            'index', 'login', 'register' => true,
+            'logout' => $this->user->isLoggedIn(),
+            default => false
+        };
+    }
+
     /**
      * Authenticates a user and processes the login request.
      *
@@ -48,6 +62,7 @@ class AuthController extends BaseController
     {
         $logged = null;
         if ($request->isPost()) {
+            Csrf::verify($request);
             $username = $request->post('username');
             $password = $request->post('password');
 
@@ -60,8 +75,10 @@ class AuthController extends BaseController
 
             if ($logged) {
                 session_regenerate_id(true);
+                Csrf::rotate();
 
-                return $this->redirect($this->url("home.index"));
+                return $this->redirect($this->url('home.index')
+                );
             }
         }
 
@@ -79,21 +96,11 @@ class AuthController extends BaseController
         $username = '';
         $email = '';
 
-        $session = $this->app->getSession();
-
-        $csrfToken = $session->get('register_csrf');
-
-        if ($csrfToken === null) {
-            $csrfToken = bin2hex(random_bytes(32));
-            $session->set('register_csrf', $csrfToken);
-        }
-
         if ($request->isPost()) {
             $username = $request->post('username');
             $email = $request->post('email');
             $password = $request->post('password');
             $passwordConfirm = $request->post('password_confirm');
-            $submittedToken = $request->post('csrf_token');
 
             $username = is_string($username) ? trim($username) : '';
             $email = is_string($email) ? trim($email) : '';
@@ -101,13 +108,12 @@ class AuthController extends BaseController
             $passwordConfirm = is_string($passwordConfirm)
                 ? $passwordConfirm
                 : '';
-            if (!is_string($submittedToken)
-                || !hash_equals($csrfToken, $submittedToken)) {
+            if (!Csrf::isValid($request)) {
                 $errors[] = 'Neplatná požiadavka.';
             }
-            if (!preg_match('/^[a-zA-Z0-9_]{3,50}$/', $username)) {
+            if (!preg_match('/\A[\p{L}0-9_ ]{3,50}\z/u', $username)) {
                 $errors[] = 'Používateľské meno musí obsahovať
-                3 až 50 písmen, číslic alebo podčiarkovníkov.';
+                3 až 50 písmen, číslic, medzier alebo podčiarkovníkov.';
             }
             if (!filter_var($email, FILTER_VALIDATE_EMAIL)
                 || strlen($email) > 255) {
@@ -149,8 +155,6 @@ class AuthController extends BaseController
                 try {
                     $newUser->save();
 
-                    $session->remove('register_csrf');
-
                     return $this->redirect(
                         $this->url('auth.login')
                     );
@@ -169,7 +173,7 @@ class AuthController extends BaseController
         }
 
         return $this->html(compact(
-            'errors', 'username', 'email', 'csrfToken'
+            'errors', 'username', 'email'
         ));
     }
 
@@ -183,6 +187,7 @@ class AuthController extends BaseController
      */
     public function logout(Request $request): Response
     {
+        Csrf::verify($request);
         $this->app->getAuthenticator()->logout();
         return $this->redirect($this->url('home.index'));
     }

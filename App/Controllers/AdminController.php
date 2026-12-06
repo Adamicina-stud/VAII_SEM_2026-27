@@ -2,6 +2,10 @@
 
 namespace App\Controllers;
 
+use App\Models\User;
+use Framework\Http\HttpException;
+use Framework\DB\Connection;
+use App\Security\Csrf;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
@@ -25,9 +29,14 @@ class AdminController extends BaseController
      * @param string $action The name of the action to authorize.
      * @return bool Returns true if the user is logged in; false otherwise.
      */
-    public function authorize(Request $request, string $action): bool
+    public function authorize(
+        Request $request,
+        string $action
+    ): bool
     {
-        return $this->user->isLoggedIn();
+        return $this->user->isLoggedIn()
+            && $this->user->isAdmin()
+            && in_array($action, ['index', 'changeRole'], true);
     }
 
     /**
@@ -39,6 +48,45 @@ class AdminController extends BaseController
      */
     public function index(Request $request): Response
     {
-        return $this->html();
+        $users = User::getAll(
+            orderBy: 'id ASC'
+        );
+
+        return $this->html(compact('users', ));
+    }
+
+    public function changeRole(Request $request): Response
+    {
+        Csrf::verify($request);
+
+        $id = filter_var(
+            $request->post('id'),
+            FILTER_VALIDATE_INT
+        );
+
+        $role = $request->post('role');
+
+        if ($id === false || $id <= 0
+            || !in_array($role, ['user', 'moderator', 'admin'], true)) {
+            throw new HttpException(400);
+        }
+
+        if ($id === $this->user->getId()) {
+            throw new HttpException(403);
+        }
+
+        $targetUser = User::getOne($id);
+
+        if ($targetUser === null) {
+            throw new HttpException(404);
+        }
+
+        $stmt = Connection::getInstance()->prepare(
+            'UPDATE users SET role = ? WHERE id = ?'
+        );
+
+        $stmt->execute([$role, $id]);
+
+        return $this->redirect($this->url('admin.index'));
     }
 }

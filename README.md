@@ -1,100 +1,249 @@
 # CREEPYSTORIES
 
-Adam Jelža
-
+Adam Jelža  
 5ZYI36
 
 ## Stručný opis projektu
 
-Creepystories je komunitná webová aplikácia určená predovšetkým slovenským, prípadne aj českým čitateľom a autorom hororových príbehov, známych ako *creepypasty*. Cieľom je vytvoriť jedno prehľadné miesto, kde si návštevníci môžu príbehy vyhľadávať a čítať, zatiaľ čo registrovaní používatelia môžu zverejňovať vlastnú tvorbu, komentovať príbehy a hodnotiť ich. Aplikácia bude navrhnutá s dôrazom na čitateľnosť, jednoduchú orientáciu a použiteľnosť aj na mobilných zariadeniach.
+Creepystories je komunitná webová aplikácia určená predovšetkým slovenským, prípadne aj českým čitateľom a autorom hororových príbehov, známych ako *creepypasty*.
+
+Cieľom aplikácie je vytvoriť jedno prehľadné miesto, kde si návštevníci môžu čítať príbehy a registrovaní používatelia môžu pridávať vlastnú tvorbu a hodnotiť publikované príbehy.
+
+Aplikácia je navrhnutá s dôrazom na čitateľnosť, jednoduchú orientáciu a použiteľnosť aj na mobilných zariadeniach.
 
 ## Role v projekte
-    
-- **Návštevník:** Môže prehliadať zverejnené príbehy, čítať ich, vyhľadávať podľa názvu či autora, zobrazovať profily autorov.
-- **Registrovaný používateľ:** Má možnosti návštevníka. Navyše môže vytvárať a spravovať vlastné príbehy, písať a upravovať svoje komentáre.
-- **Moderátor:** Kontroluje príbehy čakajúce na schválenie a rozhoduje o ich prijatí alebo zamietnutí.
-- **Administrátor:** Spravuje používateľské účty a ich roly a obsah aplikácie. Má tiež oprávnenia potrebné na administráciu a moderovanie.
+
+- **Návštevník:** Môže prehliadať a čítať publikované príbehy a zobrazovať ich hodnotenia.
+- **Registrovaný používateľ:** Má možnosti návštevníka. Navyše môže vytvárať, upravovať a odstraňovať vlastné príbehy a hodnotiť publikované príbehy.
+- **Moderátor:** Má možnosti registrovaného používateľa. Kontroluje príbehy čakajúce na schválenie a rozhoduje o ich publikovaní alebo zamietnutí.
+- **Administrátor:** Spravuje používateľské roly, môže upravovať a odstraňovať všetky príbehy a vykonávať moderátorské úkony.
 
 ## Testovacie prihlasovacie údaje
-- Prihlasenie ako **admin:** AdminTest123!
- - Prihlásenie ako **moderator:** ModeratorTest123! (zatial to isté čo autor, jeho oprávnenia nie sú implementované)
- - Prihlásenie ako **autor1:** Autor1Test123!
- - Prihlásenie ako **autor2:** Autor2Test123!
+
+| Používateľské meno | Heslo             | Rola          |
+|--------------------|-------------------|---------------|
+| admin              | AdminTest123!     | Administrátor |
+| moderator          | ModeratorTest123! | Moderátor     |
+| autor1             | Autor1Test123!    | Používateľ    |
+| autor2             | Autor2Test123!    | Používateľ    |
+
 
 ## Prípady použitia podľa rolí
 
-**Návštevník**
-- Registrácia nového účtu
-- Vyhľadá príbeh podľa názvu alebo autora.
-- Otvorí detail zverejneného príbehu, prečíta si ho a zobrazí komentáre či hodnotenie.
-- Zobrazí profil autora a jeho publikované príbehy.
+### Návštevník
 
-**Registrovaný používateľ**
-- Prihlási sa a upraví údaje svojho profilu.
-- Vytvorí príbeh, uloží rozpracovaný príbeh, upraví alebo odstráni ho a odošle ho na schválenie.
-- Pridá, upraví alebo odstráni vlastný komentár.
-- Ohodnotí publikovaný príbeh známkou od 1 do 10 a môže svoje hodnotenie zmeniť.
+- Registrácia nového účtu.
+- Prehliadanie najnovších a najlepšie hodnotených príbehov.
+- Zobrazenie zoznamu publikovaných príbehov.
+- Čítanie detailu publikovaného príbehu a zobrazenie jeho priemerného hodnotenia.
 
-**Moderátor**
-- Zobrazí zoznam príbehov čakajúcich na schválenie.
-- Prečíta si odoslaný príbeh a schváli ho alebo zamietne.
+### Registrovaný používateľ
 
-**Administrátor**
-- Zobrazí a spravuje používateľov a ich oprávnenia.
-- Spravuje obsah a vykonáva moderátorské úkony.
+- Prihlásenie a odhlásenie.
+- Vytvorenie nového príbehu.
+- Uloženie rozpracovaného príbehu ako konceptu.
+- Úprava a odstránenie vlastného príbehu.
+- Odoslanie príbehu na schválenie.
+- Opätovná úprava a odoslanie zamietnutého príbehu.
+- Zobrazenie vlastných príbehov a ich stavov.
+- Pridanie a zmena hodnotenia publikovaného príbehu od 1 do 10.
+- Používanie Markdown editora so živým náhľadom.
 
-## Plánované entity
+### Moderátor
 
-- **`users` – používatelia:** Prihlasovacie údaje a rola používateľa. Hlavné atribúty: `id`, `username`, `email`, `password`, `role`, `created_at`.
-- **`stories` – príbehy:** Texty vytvorené používateľmi a ich stav schvaľovania. Hlavné atribúty: `id`, `user_id`, `title`, `content`, `status` (`draft`, `pending`, `published`, `rejected`), `created_at`, `published_at`, `updated_at`.
-- **`comments` – komentáre:** Komentáre používateľov k jednotlivým príbehom. Atribúty: `id`, `story_id`, `user_id`, `content`, `created_at`, `updated_at`.
-- **`ratings` – hodnotenia príbehov:** Číselné hodnotenie príbehu od 1 do 10. Atribúty: `id`, `story_id`, `user_id`, `value`, `created_at`. Jeden používateľ môže mať pri konkrétnom príbehu najviac jedno aktuálne hodnotenie.
+- Zobrazenie zoznamu príbehov čakajúcich na schválenie.
+- Zobrazenie detailu príbehu určeného na moderovanie.
+- Schválenie a publikovanie príbehu.
+- Zamietnutie príbehu.
 
-Samostatné tabuľky `stories`, `comments` a `ratings` sú zmysluplné entity aplikácie. 
+### Administrátor
+
+- Zobrazenie zoznamu používateľov.
+- Zmena rolí ostatných používateľov.
+- Úprava a odstránenie ľubovoľného príbehu.
+
+- Vykonávanie moderátorských úkonov.
+
+## Databázové entity
+
+### `users` – používatelia
+
+Používateľské účty, prihlasovacie údaje a oprávnenia.
+
+- `id` – primárny kľúč.
+- `username` – jedinečné používateľské meno.
+- `email` – jedinečná e-mailová adresa.
+- `password` – hash hesla.
+- `role` – používateľská rola (`user`, `moderator`, `admin`).
+- `created_at` – dátum vytvorenia účtu.
+
+### `stories` – príbehy
+
+Príbehy vytvorené používateľmi a ich aktuálny stav.
+
+- `id` – primárny kľúč.
+- `user_id` – cudzí kľúč odkazujúci na používateľa.
+- `title` – názov príbehu.
+- `author` – zobrazované meno autora.
+- `content` – obsah príbehu s podporou Markdown.
+- `status` – aktuálny stav príbehu.
+- `created_at` – dátum vytvorenia príbehu.
+
+### `ratings` – hodnotenia príbehov
+
+Číselné hodnotenia publikovaných príbehov.
+
+- `id` – primárny kľúč.
+- `story_id` – cudzí kľúč odkazujúci na príbeh.
+- `user_id` – cudzí kľúč odkazujúci na používateľa.
+- `score` – celočíselné hodnotenie od 1 do 10.
+
+Jeden používateľ môže mať pri konkrétnom príbehu najviac jedno aktuálne hodnotenie.
 
 ## Vzťahy medzi entitami
 
-- **1:N – `users` → `stories`:** Jeden používateľ môže napísať viacero príbehov, každý príbeh má jedného autora.
-- **1:N – `users` → `comments`:** Používateľ môže napísať viacero komentárov.
-- **1:N – `stories` → `comments`:** Jeden príbeh môže obsahovať viacero komentárov.
-- **1:N – `stories` → `ratings` a `users` → `ratings`:** Príbeh môže dostať viacero hodnotení od rôznych používateľov. Kombinácia `user_id` a `story_id` bude jedinečná.
+- **1:N – `users` → `stories`:** Jeden používateľ môže vytvoriť viacero príbehov.
+- **1:N – `users` → `ratings`:** Jeden používateľ môže ohodnotiť viacero príbehov.
+- **1:N – `stories` → `ratings`:** Jeden príbeh môže obsahovať viacero hodnotení.
+
+Kombinácia `story_id` a `user_id` v tabuľke `ratings` je jedinečná.
+
+Pri odstránení príbehu sa automaticky odstránia aj jeho hodnotenia.
+
+## Životný cyklus príbehu
+
+Príbeh môže nadobúdať nasledujúce stavy:
+
+| Stav        | Význam                               |
+|-------------|--------------------------------------|
+| `draft`     | Rozpracovaný koncept.                |
+| `pending`   | Príbeh čakajúci na schválenie.       |
+| `published` | Schválený a verejne dostupný príbeh. |
+| `rejected`  | Zamietnutý príbeh.                   |
+
+Autor môže príbeh uložiť ako koncept alebo ho odoslať na schválenie. Moderátor alebo administrátor následne rozhodne o jeho publikovaní alebo zamietnutí.
+
+Zamietnutý príbeh môže autor upraviť a opätovne odoslať na schválenie.
+
+Úprava už publikovaného príbehu vyžaduje jeho opätovné schválenie pred verejným zobrazením.
 
 ## Hlavné stránky aplikácie
 
-1. **Domovská stránka:** Úvod aplikácie s výberom najnovších a najlepšie hodnotených publikovaných príbehov.
-2. **Prehľad príbehov:** Dynamický zoznam publikovaných príbehov s vyhľadávaním.
-3. **Detail príbehu:** Text príbehu, informácie o autorovi, hodnotenia, komentáre.
-4. **Editor príbehov:** Formulár na vytvorenie a úpravu príbehu, uloženie alebo odoslanie na schválenie.
-5. **Moje príbehy:** Prehľad vlastných príbehov rozdelených podľa stavu (rozpracované, čakajúce na schválenie, zverejnené, zamietnuté).
-6. **Profil používateľa:** Informácie o používateľovi a zoznam jeho zverejnených príbehov; vlastník môže upraviť svoj profil.
-7. **Moderácia:** Zoznam čakajúcich príbehov s detailom a možnosťou schválenia alebo zamietnutia.
-8. **Administrácia:** Správa používateľov a rolí.
+1. **Domovská stránka:** Výber najnovších a najlepšie hodnotených publikovaných príbehov.
+2. **Prehľad príbehov:** Dynamický zoznam publikovaných príbehov.
+3. **Detail príbehu:** Obsah príbehu, autor, dátum vytvorenia, priemerné hodnotenie a možnosť hodnotenia.
+4. **Editor príbehov:** Vytváranie a úprava príbehov s podporou Markdown.
+5. **Moje príbehy:** Prehľad vlastných príbehov s informáciami o ich aktuálnom stave.
+6. **Moderácia:** Zoznam čakajúcich príbehov s možnosťou schválenia alebo zamietnutia.
+7. **Administrácia:** Prehľad používateľov a správa ich rolí.
+8. **Prihlásenie:** Prihlasovací formulár.
+9. **Registrácia:** Formulár na vytvorenie používateľského účtu.
 
-Aplikácia bude obsahovať aj registračnú a prihlasovaciu stránku. Prístup k editoru, vlastným príbehom, moderácii a administrácii bude obmedzený podľa prihlásenia a oprávnení.
+## Implementovaná funkcionalita
 
-## Rozdelenie funkcionality
+### Serverová časť
 
-**Základné funkcie (plánované na dokončenie semestrálnej práce):**
+- PHP s frameworkom Vaííčko (verzia 3.0.7).
+- Architektúra MVC.
+- Databáza MariaDB.
+- CRUD operácie nad príbehmi a hodnoteniami.
+- Registrácia, prihlásenie a odhlásenie.
+- Databázová autentifikácia prostredníctvom mechanizmov frameworku.
+- Autorizácia podľa používateľských rolí a vlastníctva príbehov.
+- Moderovanie príbehov.
+- Administrácia používateľských rolí.
+- Dynamický výpočet priemerného hodnotenia príbehu.
 
-- Serverová časť v **PHP s frameworkom VAJKO** a oddelenie aplikačnej logiky od zobrazovania.
-- Registrácia, prihlásenie, odhlásenie a autorizácia podľa používateľskej roly.
-- CRUD operácie minimálne nad 2 tabuľkami (`stories`, `comments`).
-- Dve zmysluplné asynchrónne operácie so serverom (**AJAX**): vyhľadávanie príbehov a odosielanie alebo zmena hodnotenia bez obnovenia stránky.
-- Overovanie vstupov na strane klienta aj servera, ochrana pred SQL injection a XSS, bezpečné uloženie hesiel a kontrola oprávnení.
-- Responzívne rozhranie s vlastným CSS a vlastným JavaScriptom v rozsahu vyžadovanom zadaním.
-- Spustenie aplikácie pomocou **Dockeru** vrátane automatického vytvorenia alebo naplnenia databázy ukážkovými údajmi pri prvom spustení.
-- Schvaľovanie alebo zamietanie príbehov moderátorom pred verejným zobrazením.
-- Hodnotenie príbehov od 1 do 10.
-- Ukladanie rozpracovaných príbehov.
+### Klientská časť
 
-**Rozširujúce funkcie (podľa časových možností):**
+- Responzívne používateľské rozhranie.
+- Vlastné CSS a JavaScript.
+- Markdown editor.
+- Formátovacie nástroje editora.
+- Živý náhľad Markdown obsahu.
+- Prepínanie medzi editorom, náhľadom a kombinovaným režimom.
+- Počítanie slov a znakov.
+- Výpočet odhadovaného času čítania v editore.
+- Automatické ukladanie lokálneho konceptu pomocou Local Storage.
+- Obnovenie alebo zahodenie lokálne uloženého konceptu.
+- Interaktívne hodnotenie príbehov.
 
-- Pokročilé triedenie a filtrovanie príbehov podľa hodnotenia, dĺžky a popularity.
-- Štatistiky autora, napríklad počet publikovaných príbehov a ich priemerné hodnotenie.
-- Odhadovaný čas čítania príbehu.
-- Prepínanie medzi tmavým a svetlým režimom.
-- Ukladanie rozčítanej pozície v prehliadači pomocou Web Storage API.
-- **Práca so súbormi:** nahrávanie, zobrazenie a odstránenie titulného obrázka príbehu s kontrolou typu a veľkosti súboru.
-- Markdown editor so živým náhľadom formátovania textu.
-- Pridávanie tagov k príbehom a filtrovanie vyhľadávania pomocou nich.
-- Reakcie like/dislike na komentáre.
+### Bezpečnosť
+
+- Validácia formulárov na strane klienta a servera.
+- Hashovanie hesiel pomocou `password_hash()`.
+- Overovanie hesiel pomocou `password_verify()`.
+- Používanie parametrizovaných SQL dotazov.
+- Ochrana pred neoprávneným prístupom k akciám aplikácie.
+- Kontrola vlastníctva príbehov.
+- Ochrana formulárov pomocou CSRF tokenov.
+- Ošetrovanie výstupov proti XSS.
+
+## Plánované rozšírenia
+
+- Vyhľadávanie príbehov podľa názvu alebo autora.
+- Komentáre k príbehom.
+- Používateľské profily.
+- Asynchrónne operácie so serverom pomocou AJAX.
+- Pokročilé triedenie a filtrovanie príbehov.
+- Nahrávanie a správa titulných obrázkov.
+- Pridávanie tagov k príbehom.
+
+## Použité technológie
+
+- PHP
+- Vaííčko MVC Framework 3.0.7
+- MariaDB
+- HTML5
+- CSS3
+- JavaScript
+- Docker a Docker Compose
+- Adminer
+
+## Spustenie aplikácie
+
+Na spustenie aplikácie je potrebný Docker s podporou Docker Compose.
+
+V koreňovom adresári projektu vykonajte:
+
+```
+cd docker
+docker compose up -d
+```
+
+Po spustení sú dostupné nasledujúce služby:
+
+- Aplikácia: http://localhost/
+- Adminer: http://localhost:8080/
+
+Pri prvej inicializácii databázy sa automaticky importuje SQL dump `docker/sql/creepystories.sql`.
+
+Dump obsahuje databázovú štruktúru, používateľské účty, ukážkové príbehy a hodnotenia.
+
+## Testovanie aplikácie
+
+Databáza obsahuje:
+
+- 12 používateľských účtov.
+- 19 príbehov.
+- 23 hodnotení.
+
+Príbehy sú rozdelené podľa stavu:
+
+| Stav                   | Počet |
+|------------------------|------:|
+| Publikované            |     9 |
+| Čakajúce na schválenie |     5 |
+| Zamietnuté             |     3 |
+| Koncepty               |     2 |
+
+Testovací používatelia `autor1` a `autor2` majú každý pripravených päť vlastných príbehov:
+
+- Jeden koncept.
+- Dva príbehy čakajúce na schválenie.
+- Jeden publikovaný príbeh.
+- Jeden zamietnutý príbeh.
+
+Obaja používatelia majú vytvorené aj ukážkové hodnotenia.
+
+Účet moderátora umožňuje otestovať schvaľovanie a zamietanie príbehov. Účet administrátora umožňuje otestovať správu používateľských rolí, príbehov a hodnotení.

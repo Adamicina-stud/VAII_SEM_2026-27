@@ -26,9 +26,7 @@
               method="post"
               action="<?= $link->url('auth.register') ?>">
 
-            <input type="hidden"
-                   name="csrf_token"
-                   value="<?= e($csrfToken) ?>">
+            <?php require __DIR__ . '/../Partials/csrf.php'; ?>
 
             <div class="auth-field">
                 <label for="username">Používateľské meno</label>
@@ -39,7 +37,7 @@
                        value="<?= e($username) ?>"
                        minlength="3"
                        maxlength="50"
-                       pattern="[a-zA-Z0-9_]{3,50}"
+                       pattern="[\p{L}0-9_ ]{3,50}"
                        autocomplete="username"
                        required>
             </div>

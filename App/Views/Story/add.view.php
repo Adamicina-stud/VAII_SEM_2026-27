@@ -4,9 +4,15 @@
 ?>
 <main class="site-main editor-main">
     <nav class="breadcrumbs" aria-label="Drobečková navigácia">
-        <a href="<?= $link->url('home.index') ?>">Domov</a><span aria-hidden="true">›</span>
-        <span>Môj profil</span><span aria-hidden="true">›</span>
-        <span aria-current="page">Nový príbeh</span>
+        <a href="<?= $link->url('home.index') ?>">Domov</a>
+        <span aria-hidden="true">›</span>
+
+        <a href="<?= $link->url('story.mine') ?>">Moje príbehy</a>
+        <span aria-hidden="true">›</span>
+
+        <span aria-current="page">
+        <?= $story->id ? 'Upraviť príbeh' : 'Nový príbeh' ?>
+    </span>
     </nav>
     <h1>
         <?= $story->id
@@ -15,12 +21,15 @@
     </h1>
 
     <form id="story-form" data-story-editor method="post" action="<?= $link->url('story.save') ?>">
+        <?php require __DIR__ . '/../Partials/csrf.php'; ?>
         <input type="hidden"
                name="id"
                value="<?= (int)($story->id ?? 0) ?>">
         <div class="form-row-title">
             <label for="story-title" class="field-label">Názov príbehu</label>
-            <p class="story-status">Stav: <strong>Koncept</strong></p>
+            <span class="story-status story-status-<?= e($story->status) ?>">
+                <?= e($story->getStatusLabel()) ?>
+            </span>
         </div>
         <input id="story-title" name="title" class="form-control" type="text" maxlength="120" required placeholder="Zadaj názov príbehu..." value="<?= htmlspecialchars($story->title, ENT_QUOTES, 'UTF-8') ?>">
         <div class="form-field">

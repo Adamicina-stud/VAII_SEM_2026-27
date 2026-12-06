@@ -3,6 +3,7 @@
 namespace App\Auth;
 
 use App\Models\User;
+use Framework\Auth\AppUser;
 use Framework\Auth\SessionAuthenticator;
 use Framework\Core\IIdentity;
 
@@ -27,6 +28,29 @@ class DbAuthenticator extends SessionAuthenticator
             $user->id,
             $user->username,
             $user->role
+        );
+    }
+
+    public function getUser(): AppUser
+    {
+        $identity = parent::getUser()->getIdentity();
+
+        if (!$identity instanceof UserIdentity) {
+            return new AppUser();
+        }
+
+        $user = User::getOne($identity->getId());
+
+        if ($user === null) {
+            return new AppUser();
+        }
+
+        return new AppUser(
+            new UserIdentity(
+                $user->id,
+                $user->username,
+                $user->role
+            )
         );
     }
 }

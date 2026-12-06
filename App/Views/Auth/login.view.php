@@ -24,6 +24,7 @@ $view->setLayout('root');
         <form class="auth-form"
               method="post"
               action="<?= $link->url('auth.login') ?>">
+            <?php require __DIR__ . '/../Partials/csrf.php'; ?>
 
             <div class="auth-field">
                 <label for="username">

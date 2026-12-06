@@ -9,7 +9,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Creepystories</title>
-    <link rel="stylesheet" href="<?= $link->asset('css/styles.css') ?>?v=10">
+    <link rel="stylesheet" href="<?= $link->asset('css/styles.css') ?>?v=15">
     <script defer src="<?= $link->asset('js/story-editor.js') ?>?v=2"></script>
 </head>
 <body data-user-id="<?= $user->isLoggedIn()
@@ -19,16 +19,13 @@
     <div class="header-inner">
         <a class="logo" href="<?= $link->url('home.index') ?>" aria-label="Creepystories – domov"><span>CREEPY</span>STORIES</a>
         <nav class="nav-links" aria-label="Hlavná navigácia">
-            <a href="<?= $link->url('story.index') ?>#najnovsie">Príbehy</a>
-            <?php if ($user->isLoggedIn()): ?>
-                <a href="<?= $link->url('story.add') ?>">
-                    Nový príbeh
-                </a>
-                <a href="<?= $link->url('story.mine') ?>">
-                    Moje príbehy
-                </a>
-            <?php endif; ?>
-            <a href="<?= $link->url('home.index') ?>">O stránke</a>
+            <a href="<?= $link->url('story.index') ?>#najnovsie">
+                Príbehy
+            </a>
+
+            <a href="<?= $link->url('home.index') ?>">
+                O stránke
+            </a>
         </nav>
         <div class="header-actions">
             <details class="search-details">
@@ -49,14 +46,52 @@
 
                 <?php if ($user->isLoggedIn()): ?>
 
-                    <span class="profile-label">
-            <?= e($user->getName()) ?>
-        </span>
+                    <details class="profile-details">
+                        <summary class="profile-toggle">
+                            <span><?= e($user->getName()) ?></span>
 
-                    <a class="text-button"
-                       href="<?= $link->url('auth.logout') ?>">
-                        Odhlásiť sa
-                    </a>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </summary>
+
+                        <nav class="profile-dropdown"
+                             aria-label="Používateľské menu">
+
+                            <a href="<?= $link->url('story.add') ?>">
+                                Nový príbeh
+                            </a>
+
+                            <a href="<?= $link->url('story.mine') ?>">
+                                Moje príbehy
+                            </a>
+
+                            <?php if ($user->isModerator() || $user->isAdmin()): ?>
+                                <a href="<?= $link->url('moderation.index') ?>">
+                                    Moderácia
+                                </a>
+                            <?php endif; ?>
+
+                            <?php if ($user->isAdmin()): ?>
+                                <a href="<?= $link->url('admin.index') ?>">
+                                    Administrácia
+                                </a>
+                            <?php endif; ?>
+
+                        </nav>
+                    </details>
+
+                    <form class="logout-form"
+                          method="post"
+                          action="<?= $link->url('auth.logout') ?>">
+
+                        <?php require __DIR__ . '/../Partials/csrf.php'; ?>
+
+                        <button class="text-button" type="submit">
+                            Odhlásiť sa
+                        </button>
+
+                    </form>
 
                 <?php else: ?>
 
@@ -88,6 +123,21 @@
                             Moje príbehy
                         </a>
                     <?php endif; ?>
+                    <?php if ($user->isLoggedIn()
+                            && ($user->isModerator() || $user->isAdmin())): ?>
+
+                        <a href="<?= $link->url('moderation.index') ?>">
+                            Moderácia
+                        </a>
+                    <?php endif; ?>
+                    <?php if ($user->isLoggedIn() && $user->isAdmin()): ?>
+
+                        <a href="<?= $link->url('admin.index') ?>">
+                            Administrácia
+                        </a>
+
+                    <?php endif; ?>
+
                     <a href="<?= $link->url('home.index') ?>">O stránke</a>
 
                     <?php if ($user->isLoggedIn()): ?>
@@ -96,9 +146,17 @@
                             <?= e($user->getName()) ?>
                         </span>
 
-                        <a href="<?= $link->url('auth.logout') ?>">
-                            Odhlásiť sa
-                        </a>
+                        <form class="logout-form"
+                              method="post"
+                              action="<?= $link->url('auth.logout') ?>">
+
+                            <?php require __DIR__ . '/../Partials/csrf.php'; ?>
+
+                            <button class="text-button" type="submit">
+                                Odhlásiť sa
+                            </button>
+
+                        </form>
 
                     <?php else: ?>
 

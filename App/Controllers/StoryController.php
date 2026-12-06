@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\Story;
 use App\Models\Rating;
+use App\Security\Csrf;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
@@ -35,9 +36,7 @@ class StoryController extends BaseController
 
     public function save(Request $request): Response
     {
-        if (!$request->isPost()) {
-            throw new \Framework\Http\HttpException(405);
-        }
+        Csrf::verify($request);
 
         $id = (int)$request->post('id');
 
@@ -109,9 +108,7 @@ class StoryController extends BaseController
 
     public function delete(Request $request): Response
     {
-        if (!$request->isPost()) {
-            throw new \Framework\Http\HttpException(405);
-        }
+        Csrf::verify($request);
 
         $id = (int)$request->post('id');
         $story = Story::getOne($id);
@@ -158,11 +155,6 @@ class StoryController extends BaseController
         // Reláciu používame len na CSRF token a jednorazové chybové hlásenia.
         // Hodnotenia zatiaľ nie sú priradené používateľom.
         $session = $this->app->getSession();
-        $csrfToken = $session->get('story_rating_csrf');
-        if (!is_string($csrfToken) || $csrfToken === '') {
-            $csrfToken = bin2hex(random_bytes(32));
-            $session->set('story_rating_csrf', $csrfToken);
-        }
         $ratingError = $session->get('story_rating_error');
         $session->remove('story_rating_error');
 
@@ -170,9 +162,8 @@ class StoryController extends BaseController
             'story',
             'ratings',
             'average',
-            'csrfToken',
             'ratingError',
-            'myRating'
+            'myRating',
         ));
     }
 

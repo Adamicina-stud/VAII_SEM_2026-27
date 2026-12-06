@@ -18,10 +18,8 @@
                     <p>Hodnotenie #<?= (int)$rating->id ?>: <strong><?= (int)$rating->score ?>/10</strong></p>
                     <div class="story-meta">
                         <form method="post" action="<?= $link->url('rating.delete') ?>">
+                            <?php require __DIR__ . '/../Partials/csrf.php'; ?>
                             <input type="hidden" name="id" value="<?= (int)$rating->id ?>">
-                            <input type="hidden"
-                                   name="csrf_token"
-                                   value="<?= e($csrfToken) ?>">
                             <button class="btn btn-danger btn-small" type="submit">Vymazať</button>
                         </form>
                     </div>

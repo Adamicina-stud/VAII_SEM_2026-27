@@ -1,0 +1,3 @@
+<input type="hidden"
+       name="csrf_token"
+       value="<?= e(\App\Security\Csrf::token()) ?>">

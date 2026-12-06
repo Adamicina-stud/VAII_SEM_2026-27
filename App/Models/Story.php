@@ -48,5 +48,14 @@ class Story extends Model
         return User::getOne($this->userId);
     }
 
-
+    public function getStatusLabel(): string
+    {
+        return match ($this->status) {
+            'draft' => 'Koncept',
+            'pending' => 'Čaká na schválenie',
+            'published' => 'Publikovaný',
+            'rejected' => 'Zamietnutý',
+            default => 'Neznámy stav'
+        };
+    }
 }

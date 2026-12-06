@@ -6,58 +6,20 @@
 
 <main class="site-main">
     <section class="stories-section" id="najnovsie">
+
         <h2>Príbehy</h2>
 
         <div class="story-grid">
+
+            <?php $cardContext = 'public'; ?>
+
             <?php foreach ($stories as $story): ?>
-                <article class="story-card">
-                    <h3><a href="<?= $link->url('story.detail', ['id' => $story->id]) ?>"><?= e($story->title) ?></a></h3>
 
-                    <p class="story-author">
-                        <?= htmlspecialchars($story->author) ?>
-                    </p>
+                <?php require __DIR__ . '/Partials/card.php'; ?>
 
-                    <p class="story-preview">
-                        <?= htmlspecialchars($story->content) ?>
-                    </p>
-
-                    <?php if ($user->isLoggedIn()
-                    && (
-                            $user->isAdmin()
-                            || $story->userId === $user->getId()
-                    )): ?>
-                    <div class="story-actions">
-                        <a class="btn btn-dark btn-small"
-                           href="<?= $link->url('story.edit', ['id' => $story->id]) ?>">
-                            Upraviť
-                        </a>
-
-                        <form method="post"
-                              action="<?= $link->url('story.delete') ?>">
-                            <input type="hidden"
-                                   name="id"
-                                   value="<?= (int)$story->id ?>">
-
-                            <button type="submit" class="btn btn-danger btn-small">
-                                Vymazať
-                            </button>
-                        </form>
-                    </div>
-                    <?php endif; ?>
-
-                    <?php $average = $story->getAverageRating(); ?>
-                    <div class="story-meta">
-                        <span aria-label="Priemerné hodnotenie" title="Počet hodnotení: <?= count($story->getRatings()) ?>">☆ <?= $average === null ? '0' : number_format($average, 1, ',', '') ?></span>
-                        <span aria-label="Komentáre" title="Počet komentárov (zatiaľ statický)">● 0</span>
-                        <?php if ($story->createdAt): ?>
-                            <time datetime="<?= htmlspecialchars(substr($story->createdAt, 0, 10)) ?>">
-                                <?= date('d. m. Y', strtotime($story->createdAt)) ?>
-                            </time>
-                        <?php endif; ?>
-                    </div>
-
-                </article>
             <?php endforeach; ?>
+
         </div>
+
     </section>
 </main>
