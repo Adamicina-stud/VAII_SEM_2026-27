@@ -1,8 +1,0 @@
-Prihlásenie ako admin
-heslo: AdminTest123!
-Prihlásenie ako moderator
-heslo: ModeratorTest123!
-Prihlásenie ako autor1
-heslo: Autor1Test123!
-Prihlásenie ako autor2
-heslo: Autor2Test123!
